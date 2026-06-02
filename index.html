@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jacob — Community Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0a;
+      --surface: #111111;
+      --surface2: #1a1a1a;
+      --border: rgba(255,255,255,0.08);
+      --border-hover: rgba(255,255,255,0.18);
+      --text: #f0f0f0;
+      --text-muted: #888;
+      --text-dim: #555;
+      --accent: #e8ff5a;
+      --accent-dim: rgba(232,255,90,0.12);
+      --mgmt: #5ab4ff;
+      --mgmt-bg: rgba(90,180,255,0.1);
+      --dev: #7bffb0;
+      --dev-bg: rgba(123,255,176,0.1);
+      --mod: #c77dff;
+      --mod-bg: rgba(199,125,255,0.1);
+      --found: #ff9f5a;
+      --found-bg: rgba(255,159,90,0.1);
+      --radius: 10px;
+      --radius-sm: 6px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    .nav-logo {
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* HERO */
+    .hero {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 5rem 2rem 3.5rem;
+    }
+    .hero-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 72px);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .hero h1 span { color: var(--text-muted); }
+    .hero-desc {
+      margin-top: 1.25rem;
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 540px;
+      line-height: 1.7;
+    }
+
+    /* STATS */
+    .stats {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 2rem 4rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+    .stat-num {
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1;
+    }
+    .stat-num span { color: var(--accent); }
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 6px;
+    }
+
+    /* HIGHLIGHTS */
+    .section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 2rem 4rem;
+    }
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .highlight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .highlight-card:hover {
+      border-color: var(--border-hover);
+      background: var(--surface2);
+    }
+    .highlight-card.featured {
+      border-color: rgba(232,255,90,0.25);
+      background: rgba(232,255,90,0.04);
+    }
+    .hl-org {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .hl-role {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .hl-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+    .hl-size {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 12px;
+      font-size: 12px;
+      font-family: 'DM Mono', monospace;
+      color: var(--text-dim);
+    }
+    .hl-size::before { content: '⬡'; font-size: 10px; color: var(--accent); }
+
+    /* FILTER */
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+    .filter-btn {
+      font-size: 12px;
+      font-family: 'DM Sans', sans-serif;
+      padding: 5px 14px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover { border-color: var(--border-hover); color: var(--text); }
+    .filter-btn.active {
+      background: var(--accent);
+      color: #0a0a0a;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* EXPERIENCE GRID */
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 8px;
+    }
+    .exp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      transition: border-color 0.15s;
+    }
+    .exp-card:hover { border-color: var(--border-hover); }
+    .exp-org {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .exp-role {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .exp-size {
+      font-size: 11px;
+      font-family: 'DM Mono', monospace;
+      color: var(--text-dim);
+      margin-top: 8px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 99px;
+      margin-top: 7px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .badge-mgmt { color: var(--mgmt); background: var(--mgmt-bg); }
+    .badge-dev  { color: var(--dev);  background: var(--dev-bg);  }
+    .badge-mod  { color: var(--mod);  background: var(--mod-bg);  }
+    .badge-found{ color: var(--found);background: var(--found-bg);}
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-dim);
+      font-family: 'DM Mono', monospace;
+    }
+
+    @media (max-width: 600px) {
+      nav { padding: 0 1rem; }
+      .hero, .stats, .section { padding-left: 1rem; padding-right: 1rem; }
+      .hero { padding-top: 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">jacob.portfolio</span>
+  <div class="nav-links">
+    <a href="#highlights">Highlights</a>
+    <a href="#experience">Experience</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-eyebrow">Community Leader · Discord Manager · Developer</div>
+  <h1>Jacob<br /><span>Community Portfolio</span></h1>
+  <p class="hero-desc">
+    Experienced across 60+ Discord communities — from founding and growing servers to building bots, managing staff, and leading operations at scale.
+  </p>
+</section>
+
+<div class="stats">
+  <div class="stat-card">
+    <div class="stat-num">60<span>+</span></div>
+    <div class="stat-label">Communities</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">60k<span>+</span></div>
+    <div class="stat-label">Members Reached</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">51k<span>+</span></div>
+    <div class="stat-label">Bot Users</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">2</div>
+    <div class="stat-label">Bots Developed</div>
+  </div>
+</div>
+
+<section class="section" id="highlights">
+  <div class="section-label">Highlights</div>
+  <div class="highlight-grid">
+    <div class="highlight-card featured">
+      <div class="hl-org">Strive Bot</div>
+      <div class="hl-role">Co-Founder & Core Team</div>
+      <div class="hl-desc">Helped build and scale a Discord bot to 66 guilds. Currently serving as Management.</div>
+      <div class="hl-size">51k+ users</div>
+    </div>
+    <div class="highlight-card featured">
+      <div class="hl-org">FWTX</div>
+      <div class="hl-role">Head Administrator</div>
+      <div class="hl-desc">Led full server administration for one of the largest roleplay communities.</div>
+      <div class="hl-size">20k+ members</div>
+    </div>
+    <div class="highlight-card">
+      <div class="hl-org">TXRP</div>
+      <div class="hl-role">Former Moderator</div>
+      <div class="hl-desc">Moderated one of the largest active roleplay servers.</div>
+      <div class="hl-size">22k+ members</div>
+    </div>
+    <div class="highlight-card">
+      <div class="hl-org">CRC</div>
+      <div class="hl-role">Community Manager</div>
+      <div class="hl-desc">Managed community relations and staff operations.</div>
+      <div class="hl-size">12k+ members</div>
+    </div>
+    <div class="highlight-card">
+      <div class="hl-org">OSRP</div>
+      <div class="hl-role">Management</div>
+      <div class="hl-desc">Led management across two OSRP communities totalling 14k+ members combined.</div>
+      <div class="hl-size">11k+ members</div>
+    </div>
+    <div class="highlight-card">
+      <div class="hl-org">CRP</div>
+      <div class="hl-role">Admin</div>
+      <div class="hl-desc">Served as admin for a major roleplay community.</div>
+      <div class="hl-size">8k+ members</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="experience">
+  <div class="section-label">All Experience</div>
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="filter('all',this)">All</button>
+    <button class="filter-btn" onclick="filter('mgmt',this)">Management</button>
+    <button class="filter-btn" onclick="filter('found',this)">Founder</button>
+    <button class="filter-btn" onclick="filter('dev',this)">Developer</button>
+    <button class="filter-btn" onclick="filter('mod',this)">Moderation</button>
+  </div>
+  <div class="exp-grid" id="grid"></div>
+</section>
+
+<footer>Built with HTML · Hosted on GitHub Pages</footer>
+
+<script>
+const entries = [
+  {org:"LARP",role:"Co-Founder",size:"2k+",cat:"found"},
+  {org:"California State RP",role:"Moderator",size:"3k+",cat:"mod"},
+  {org:"Miami Roleplay",role:"Discord Mgmt",size:"230+",cat:"mgmt"},
+  {org:"LCU",role:"Junior Support",size:"621+",cat:"mgmt"},
+  {org:"Optimus",role:"Trial Support Manager",size:"23+",cat:"mgmt"},
+  {org:"SFCRP",role:"Trial Moderator",size:"1k+",cat:"mod"},
+  {org:"CHCRP",role:"Staff",size:"5k+",cat:"mgmt"},
+  {org:"LARP",role:"Founder",size:"44+",cat:"found"},
+  {org:"HAWX",role:"Senior Soldier",size:"600+",cat:"mgmt"},
+  {org:"UKBHM",role:"Developer",size:"136+",cat:"dev"},
+  {org:"MLSRP",role:"Management",size:"36+",cat:"mgmt"},
+  {org:"CD",role:"Support",size:"19+",cat:"mgmt"},
+  {org:"FSRP",role:"Senior Moderator",size:"369+",cat:"mod"},
+  {org:"LARP",role:"AIT",size:"52+",cat:"mgmt"},
+  {org:"OSRP",role:"Management",size:"3k+",cat:"mgmt"},
+  {org:"ERM",role:"Support",size:"1k+",cat:"mgmt"},
+  {org:"NCRP",role:"Deputy Director",size:"567+",cat:"mgmt"},
+  {org:"UKRP",role:"Director of Staff",size:"4k+",cat:"mgmt"},
+  {org:"UKRP",role:"Internal Affairs",size:"89+",cat:"mgmt"},
+  {org:"NRP",role:"Deputy Director",size:"128+",cat:"mgmt"},
+  {org:"CRP",role:"Admin",size:"8k+",cat:"mgmt"},
+  {org:"SDRP",role:"Internal Affairs",size:"4k+",cat:"mgmt"},
+  {org:"Cloud",role:"Developer",size:"50+",cat:"dev"},
+  {org:"Design Lab",role:"Mgmt & Developer",size:"8+",cat:"dev"},
+  {org:"NYRP",role:"Director",size:"406+",cat:"mgmt"},
+  {org:"MRP",role:"Owner",size:"242+",cat:"found"},
+  {org:"GSRP",role:"Admin",size:"3k+",cat:"mgmt"},
+  {org:"CSRP",role:"Internal Affairs",size:"400+",cat:"mgmt"},
+  {org:"Washington",role:"Staff Management",size:"565+",cat:"mgmt"},
+  {org:"CSRP",role:"Management",size:"278+",cat:"mgmt"},
+  {org:"CORP",role:"IAD",size:"2k+",cat:"mgmt"},
+  {org:"NYRP",role:"Deputy Director",size:"323+",cat:"mgmt"},
+  {org:"NYRP",role:"Founder",size:"232+",cat:"found"},
+  {org:"OCRP",role:"IAD",size:"203+",cat:"mgmt"},
+  {org:"GCRP",role:"Head of Staff",size:"1k+",cat:"mgmt"},
+  {org:"Rythem",role:"Support",size:"68+",cat:"mgmt"},
+  {org:"OSRP",role:"Discord Mod & Staff",size:"464+",cat:"mod"},
+  {org:"HTRP",role:"Co-Founder",size:"512+",cat:"found"},
+  {org:"SRP/CRP",role:"Founder",size:"160+",cat:"found"},
+  {org:"CCRP",role:"Deputy Director",size:"185+",cat:"mgmt"},
+  {org:"CORP",role:"Marshal Director",size:"2k+",cat:"mgmt"},
+  {org:"LARP",role:"Head of Directors",size:"507+",cat:"mgmt"},
+  {org:"Mainstream",role:"COO/CEO",size:"130+",cat:"found"},
+  {org:"Sydney RP",role:"Internal Affairs",size:"1k+",cat:"mgmt"},
+  {org:"LARP",role:"S & IA",size:"2k+",cat:"mgmt"},
+  {org:"LARP",role:"Internal Affairs",size:"1k+",cat:"mgmt"},
+  {org:"Strive Bot",role:"Co-Founder, Core Team",size:"51k+ users",cat:"dev"},
+  {org:"CRC",role:"Trial Staff",size:"12k+",cat:"mgmt"},
+  {org:"LARP",role:"Co-Founder",size:"997+",cat:"found"},
+  {org:"PCRP",role:"Deputy Dir. / Community Mgr",size:"1k+",cat:"mgmt"},
+  {org:"CRC",role:"Community Manager",size:"12k+",cat:"mgmt"},
+  {org:"LARP",role:"Supervisor",size:"5k+",cat:"mgmt"},
+  {org:"FSRP",role:"Head of Staff",size:"225+",cat:"mgmt"},
+  {org:"SVRP",role:"Senior Admin",size:"1k+",cat:"mgmt"},
+  {org:"SVRP",role:"Operations Manager",size:"772+",cat:"mgmt"},
+  {org:"ASRP",role:"Director",size:"508+",cat:"mgmt"},
+  {org:"OSRP",role:"Management",size:"11k+",cat:"mgmt"},
+  {org:"LARP",role:"Internal Affairs",size:"5k+",cat:"mgmt"},
+  {org:"FSRP",role:"Co-Owner",size:"1k+",cat:"found"},
+  {org:"SCRP",role:"Senior Management",size:"1k+",cat:"mgmt"},
+  {org:"SVRP",role:"Management",size:"597+",cat:"mgmt"},
+  {org:"TXRP",role:"Moderator",size:"22k+",cat:"mod"},
+  {org:"FWTX",role:"Head Administrator",size:"20k+",cat:"mgmt"},
+];
+
+const badgeClass = {mgmt:"badge-mgmt",dev:"badge-dev",mod:"badge-mod",found:"badge-found"};
+const badgeLabel = {mgmt:"Mgmt",dev:"Dev",mod:"Mod",found:"Founder"};
+
+let current = 'all';
+
+function filter(cat, btn) {
+  current = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+
+function render() {
+  const grid = document.getElementById('grid');
+  const list = current === 'all' ? entries : entries.filter(e => e.cat === current);
+  grid.innerHTML = list.map(e => `
+    <div class="exp-card">
+      <div class="exp-org">${e.org}</div>
+      <div class="exp-role">${e.role}</div>
+      <div class="exp-size">${e.size}</div>
+      <span class="badge ${badgeClass[e.cat]}">${badgeLabel[e.cat]}</span>
+    </div>
+  `).join('');
+}
+
+render();
+</script>
+</body>
+</html>
