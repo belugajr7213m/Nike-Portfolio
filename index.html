@@ -3,157 +3,350 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Drac's Community Portfolio - Experienced community leader and Discord manager with 60+ communities served. Server management, staff leadership, and bot development." />
-  <meta name="theme-color" content="#dc2626" />
-  <meta property="og:title" content="Drac — Community Portfolio" />
-  <meta property="og:description" content="Experienced community leader across 60+ Discord communities. Specializing in server management, staff leadership, and community growth." />
-  <meta property="og:type" content="website" />
-  <title>Drac — Community Portfolio</title>
+  <title>NIKE — Executive Portfolio 2024</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #020202;
+      --surface: #0a0a0a;
+      --gold: #d4af37;
+      --gold-dim: rgba(212, 175, 55, 0.1);
+      --text: #ffffff;
+      --text-muted: #888;
+      --border: rgba(255, 255, 255, 0.05);
+      --red: #9b1c1c;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; cursor: default; }
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+    body { background: var(--bg); color: var(--text); font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
+
+    /* PRELOADER */
+    #preloader {
+        position: fixed; inset: 0; background: #000; z-index: 9999;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        font-family: 'JetBrains Mono'; color: var(--gold); transition: 1s ease-in-out;
+    }
+
+    /* HEADER */
+    .master-header { position: fixed; top: 0; width: 100%; z-index: 1000; background: var(--bg); }
+    .top-banner { background: var(--red); color: #fff; text-align: center; padding: 6px; font-size: 10px; font-family: 'JetBrains Mono'; letter-spacing: 2px; }
+    nav { height: 75px; display: flex; align-items: center; justify-content: space-between; padding: 0 5%; border-bottom: 1px solid var(--border); backdrop-filter: blur(20px); }
+    .logo { font-family: 'Playfair Display'; font-weight: 700; font-size: 24px; letter-spacing: 2px; }
+    .logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 35px; }
+    .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 10px; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; transition: 0.3s; }
+    .nav-links a:hover { color: var(--gold); transform: translateY(-2px); }
+
+    /* HERO */
+    .hero { padding: 200px 5% 100px; max-width: 1400px; margin: 0 auto; position: relative; z-index: 2; }
+    .kicker { font-family: 'JetBrains Mono'; color: var(--gold); font-size: 11px; letter-spacing: 5px; margin-bottom: 25px; text-transform: uppercase; }
+    .hero h1 { font-family: 'Playfair Display'; font-size: clamp(55px, 11vw, 150px); line-height: 0.8; margin-bottom: 40px; font-weight: 700; }
+    .hero h1 em { color: var(--gold); font-style: italic; font-weight: 400; }
+    .hero-desc { max-width: 650px; color: var(--text-muted); font-size: 19px; line-height: 1.8; font-weight: 300; }
+
+    /* STATS BENTO */
+    .stats-bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 80px; }
+    .stat-box { background: var(--bg); padding: 50px 30px; transition: 0.4s; }
+    .stat-box:hover { background: var(--surface); }
+    .stat-num { font-family: 'Playfair Display'; font-size: 56px; font-weight: 700; color: #fff; }
+    .stat-num span { color: var(--gold); }
+    .stat-lbl { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 3px; margin-top: 5px; }
+
+    /* MASTERY SECTION */
+    .section { padding: 120px 5%; max-width: 1400px; margin: 0 auto; position: relative; z-index: 2; }
+    .mastery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .skill-bar { margin-bottom: 30px; }
+    .skill-info { display: flex; justify-content: space-between; font-family: 'JetBrains Mono'; font-size: 11px; margin-bottom: 10px; text-transform: uppercase; }
+    .bar-bg { height: 2px; background: var(--border); width: 100%; position: relative; }
+    .bar-fill { height: 2px; background: var(--gold); position: absolute; left: 0; top: 0; transition: 1.5s ease-in-out; }
+
+    /* METHODOLOGY CARDS */
+    .method-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 50px; }
+    .method-card { background: var(--surface); padding: 40px; border: 1px solid var(--border); transition: 0.4s; }
+    .method-card:hover { border-color: var(--gold); transform: translateY(-10px); }
+    .method-card h3 { font-family: 'Playfair Display'; font-size: 26px; margin-bottom: 15px; }
+    .method-card p { color: var(--text-muted); font-size: 14px; line-height: 1.7; }
+
+    /* ARCHIVE SEARCH */
+    .archive-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; flex-wrap: wrap; gap: 30px; }
+    .search-wrapper { position: relative; width: 100%; max-width: 450px; }
+    .search-bar { width: 100%; background: var(--surface); border: 1px solid var(--border); padding: 18px 30px; color: #fff; border-radius: 4px; outline: none; font-size: 14px; }
+    .search-bar:focus { border-color: var(--gold); box-shadow: 0 0 30px var(--gold-dim); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+    .card { background: var(--bg); padding: 45px; transition: 0.3s; position: relative; }
+    .card:hover { background: #0c0c0c; }
+    .card-org { font-family: 'Playfair Display'; font-size: 20px; font-weight: 700; margin-bottom: 8px; display: flex; justify-content: space-between; }
+    .card-size { color: var(--gold); font-family: 'JetBrains Mono'; font-size: 10px; }
+    .card-role { color: var(--text-muted); font-size: 11px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; font-weight: 600; }
+    .card-desc { font-size: 13px; color: #777; line-height: 1.7; }
+
+    footer { padding: 120px 5%; text-align: center; border-top: 1px solid var(--border); background: #010101; }
+    .discord-cta { display: inline-block; padding: 22px 60px; background: #fff; color: #000; text-decoration: none; font-weight: 800; border-radius: 4px; text-transform: uppercase; letter-spacing: 3px; font-size: 13px; transition: 0.4s; }
+    .discord-cta:hover { transform: scale(1.05); box-shadow: 0 0 40px rgba(255,255,255,0.15); }
+
+    #stars-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.3; }
+
+    @media (max-width: 900px) {
+        .stats-bento, .method-grid, .mastery-grid { grid-template-columns: 1fr; }
+        .hero h1 { font-size: 65px; }
+        .archive-header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
 </head>
 <body>
-<canvas id="stars-canvas" aria-hidden="true"></canvas>
 
-<div class="hire-banner" role="status">
-  <span class="hire-dot" aria-hidden="true"></span>
-  Currently Available for Hire — Discord: Kingnike
-  <span class="hire-dot" aria-hidden="true"></span>
+<div id="preloader">
+    <div id="loader-text">> BOOTING NIKE_EXECUTIVE_OS...</div>
 </div>
 
-<nav role="navigation" aria-label="Main navigation">
-  <span class="nav-logo">Drac<span>.</span></span>
-  <div class="nav-links">
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#highlights">Highlights</a>
-    <a href="#experience">Experience</a>
-    <a href="#contact">Contact</a>
-  </div>
-</nav>
+<canvas id="stars-canvas"></canvas>
 
-<section class="hero" aria-label="Hero section">
-  <div class="hero-eyebrow">Community Leader · Discord Manager · Developer</div>
-  <h1><span class="name-accent">Drac</span></h1>
-  <div class="hero-subtitle">Community Portfolio</div>
-  <div class="divider" aria-hidden="true"></div>
-  <p class="hero-desc">Experienced across 60+ Discord communities — founding servers, managing staff, building bots, and leading operations at scale within the ERLC community and beyond.</p>
-  <button class="download-btn" onclick="window.print()" aria-label="Download resume">
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V4"/></svg>
-    Download Resume
-  </button>
-</section>
-
-<div class="stats" role="region" aria-label="Statistics">
-  <div class="stat-card">
-    <div class="stat-num">60<span>+</span></div>
-    <div class="stat-label">Communities Served</div>
-  </div>
-  <div class="stat-card">
-    <div class="stat-num">60k<span>+</span></div>
-    <div class="stat-label">Members Reached</div>
-  </div>
-  <div class="stat-card">
-    <div class="stat-num">51k<span>+</span></div>
-    <div class="stat-label">Bot Users</div>
-  </div>
-  <div class="stat-card">
-    <div class="stat-num">2</div>
-    <div class="stat-label">Bots Developed</div>
-  </div>
+<div class="master-header">
+    <div class="top-banner">EXECUTIVE COMMUNITY ARCHITECT // LEAD DEVELOPER // IA SPECIALIST</div>
+    <nav>
+        <div class="logo">NIKE<span>.</span></div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#mastery">Mastery</a>
+            <a href="#archive">Archive</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
 </div>
 
-<section class="section" id="about" role="region" aria-label="About section">
-  <div class="section-label">About Me</div>
-  <div class="about-card">
-    <p>I'm <strong>Drac</strong> — known as Jacob IRL. I've been an active member of the ERLC community for several years, building a track record across 60+ communities and gaining a wide range of hands-on experience along the way.</p>
-    <p>Throughout my time I've developed strong skills in <strong>leadership, communication, problem-solving, and stress management</strong>. I've worked across many different environments — from small growing servers to large established communities — so I understand how to adapt quickly, stay professional, and deliver results no matter the setting.</p>
-    <p>I specialize in <strong>server management and community growth</strong>, handling both Discord operations and in-game management. I focus on helping communities reach their goals, find the staff they need, and grow into something truly great.</p>
-    <p>I have <strong>never failed a community I've been part of</strong>. I've always been present, always been active, and always given my best. That reliability is something you can count on — if you bring me onto your team, you won't have to second-guess it.</p>
-  </div>
-</section>
+<main>
+    <section class="hero" id="about">
+        <div class="kicker">Jacob "Nike" // Executive Operations</div>
+        <h1>Leading <em>Success</em> Through Structure.</h1>
+        <p class="hero-desc">Specializing in high-performance Discord infrastructure, lead developer expertise, and a legacy of supervising 67+ departmental communities to excellence.</p>
+        
+        <div class="stats-bento">
+            <div class="stat-box"><div class="stat-num" data-val="67">0<span>+</span></div><div class="stat-lbl">Guilds Managed</div></div>
+            <div class="stat-box"><div class="stat-num" data-val="51">0<span>k</span></div><div class="stat-lbl">Bot Users</div></div>
+            <div class="stat-box"><div class="stat-num" data-val="22">0<span>k</span></div><div class="stat-lbl">Peak Population</div></div>
+            <div class="stat-box"><div class="stat-num" data-val="2">0<span></span></div><div class="stat-lbl">Bots Engineered</div></div>
+        </div>
+    </section>
 
-<section class="section" id="skills" role="region" aria-label="Skills section">
-  <div class="section-label">Core Skills</div>
-  <div class="skills-grid">
-    <span class="skill-tag">Server Management</span>
-    <span class="skill-tag">Community Growth</span>
-    <span class="skill-tag">Staff Leadership</span>
-    <span class="skill-tag">Discord Administration</span>
-    <span class="skill-tag">Bot Development</span>
-    <span class="skill-tag">In-Game Management</span>
-    <span class="skill-tag">Problem Solving</span>
-    <span class="skill-tag">Conflict Resolution</span>
-    <span class="skill-tag">Communication</span>
-    <span class="skill-tag">Stress Handling</span>
-    <span class="skill-tag">Staff Training</span>
-    <span class="skill-tag">Internal Affairs</span>
-  </div>
-</section>
+    <section class="section" id="mastery">
+        <div class="mastery-grid">
+            <div>
+                <h2 style="font-family: 'Playfair Display'; font-size: 48px; margin-bottom: 30px;">Technical <span>Mastery</span></h2>
+                <div class="skill-bar">
+                    <div class="skill-info"><span>Discord Infrastructure</span><span>100%</span></div>
+                    <div class="bar-bg"><div class="bar-fill" style="width: 100%;"></div></div>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-info"><span>Internal Affairs / Auditing</span><span>95%</span></div>
+                    <div class="bar-bg"><div class="bar-fill" style="width: 95%;"></div></div>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-info"><span>Bot Development (JS/Node)</span><span>90%</span></div>
+                    <div class="bar-bg"><div class="bar-fill" style="width: 90%;"></div></div>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-info"><span>Staff Leadership</span><span>100%</span></div>
+                    <div class="bar-bg"><div class="bar-fill" style="width: 100%;"></div></div>
+                </div>
+            </div>
+            <div>
+                <h3 style="font-family: 'Playfair Display'; font-size: 32px; margin-bottom: 20px;">The Nike <span>Method</span></h3>
+                <p style="color: var(--text-muted); line-height: 1.8;">My approach to community leadership is built on three pillars: **Discipline, Transparency, and Automation.** By removing human error through custom bots and enforcing strict internal affairs protocols, I turn chaotic servers into professional organizations.</p>
+            </div>
+        </div>
+        
+        <div class="method-grid">
+            <div class="method-card">
+                <h3>Audit</h3>
+                <p>A deep-dive investigation into staff conduct, response times, and member retention metrics.</p>
+            </div>
+            <div class="method-card">
+                <h3>Rebuild</h3>
+                <p>Restructuring departmental hierarchies (LEO/EMS/Staff) to ensure clear chains of command.</p>
+            </div>
+            <div class="method-card">
+                <h3>Deploy</h3>
+                <p>Implementing custom bot solutions like Strive to automate moderation and departmental tracking.</p>
+            </div>
+        </div>
+    </section>
 
-<section class="section" id="highlights" role="region" aria-label="Highlights section">
-  <div class="section-label">Highlights</div>
-  <div class="highlight-grid">
-    <div class="highlight-card featured">
-      <div class="hl-org">Strive Bot</div>
-      <div class="hl-role">Co-Founder & Core Team</div>
-      <div class="hl-desc">Helped build and scale a Discord bot to 66 guilds. Contributed to core development and currently serving as Management.</div>
-      <div class="hl-size">51k+ users</div>
-    </div>
-    <div class="highlight-card featured">
-      <div class="hl-org">FWTX</div>
-      <div class="hl-role">Head Administrator</div>
-      <div class="hl-desc">Led full server administration — overseeing staff teams, enforcing policies, and maintaining order across one of the largest RP communities.</div>
-      <div class="hl-size">20k+ members</div>
-    </div>
-    <div class="highlight-card">
-      <div class="hl-org">TXRP</div>
-      <div class="hl-role">Former Moderator</div>
-      <div class="hl-desc">Enforced server rules, handled member reports, and maintained a safe environment across one of the largest active roleplay servers.</div>
-      <div class="hl-size">22k+ members</div>
-    </div>
-    <div class="highlight-card">
-      <div class="hl-org">CRC</div>
-      <div class="hl-role">Community Manager</div>
-      <div class="hl-desc">Managed overall community health, staff relations, and day-to-day operations for a large and active server.</div>
-      <div class="hl-size">12k+ members</div>
-    </div>
-    <div class="highlight-card">
-      <div class="hl-org">OSRP</div>
-      <div class="hl-role">Management</div>
-      <div class="hl-desc">Oversaw staff performance, handled escalations, and managed operations across two separate OSRP communities.</div>
-      <div class="hl-size">11k+ members</div>
-    </div>
-    <div class="highlight-card">
-      <div class="hl-org">CRP</div>
-      <div class="hl-role">Admin</div>
-      <div class="hl-desc">Administered the server, managed staff hierarchy, resolved disputes, and ensured smooth daily operations.</div>
-      <div class="hl-size">8k+ members</div>
-    </div>
-  </div>
-</section>
+    <section class="section" id="archive">
+        <div class="archive-header">
+            <h2 style="font-family: 'Playfair Display'; font-size: 48px;">The <span>Archives</span></h2>
+            <div class="search-wrapper">
+                <input type="text" class="search-bar" id="search" placeholder="Search 67+ Servers (e.g. FWTX, IA, Founder)..." onkeyup="filter()">
+            </div>
+        </div>
 
-<section class="section" id="experience" role="region" aria-label="Experience section">
-  <div class="section-label">All Experience</div>
-  <div class="filter-row" role="group" aria-label="Filter options">
-    <button class="filter-btn active" onclick="filter('all',this)">All</button>
-    <button class="filter-btn" onclick="filter('mgmt',this)">Management</button>
-    <button class="filter-btn" onclick="filter('found',this)">Founder</button>
-    <button class="filter-btn" onclick="filter('dev',this)">Developer</button>
-    <button class="filter-btn" onclick="filter('mod',this)">Moderation</button>
-  </div>
-  <div class="exp-grid" id="grid" role="list"></div>
-</section>
+        <div class="grid" id="grid">
+            <!-- RENDERED BY JAVASCRIPT -->
+        </div>
 
-<footer id="contact" role="contentinfo">
-  <div class="contact-label">Get In Touch</div>
-  <div class="contact-name">Reach me on Discord — <span title="Click to copy">Kingnike</span></div>
-  <div class="contact-sub">Available for new opportunities · Server Management · Community Growth · Staff Roles</div>
-  <div class="footer-line">Built with HTML & CSS · Hosted on GitHub Pages</div>
+        <div style="text-align: center; margin-top: 80px;">
+            <button id="loadBtn" onclick="showAll()" style="background: transparent; border: 1px solid var(--gold); color: var(--gold); padding: 18px 50px; font-family: 'JetBrains Mono'; cursor: pointer; text-transform: uppercase; letter-spacing: 2px; font-size: 11px;">View Full History</button>
+        </div>
+    </section>
+</main>
+
+<footer id="contact">
+    <h2 style="font-family: 'Playfair Display'; font-size: 56px; margin-bottom: 30px;">Ready to <span>Partner?</span></h2>
+    <p style="color: var(--text-muted); margin-bottom: 50px; font-size: 18px;">Currently accepting Executive Director and Lead Developer positions.</p>
+    <a href="#" class="discord-cta" onclick="copyDiscord()">Copy Discord: Kingnike</a>
 </footer>
 
-<script src="script.js"></script>
+<script>
+// --- DATA: ALL 67+ ENTRIES ---
+const entries = [
+  {org:"FWTX", role:"Head Administrator", size:"20k+", desc:"Led the highest administrative tier for 20,000+ members."},
+  {org:"TXRP", role:"Former Moderator", size:"22k+", desc:"Maintained community standards in the largest roleplay environment."},
+  {org:"Tallahassee City RP", role:"Senior Administrator", size:"4k+", desc:"High-level leadership and departmental server supervision."},
+  {org:"Strive Bot", role:"Co-Founder / MGMT", size:"51k+", desc:"Co-Founder and Core Team. Scaled to 66 Guilds and 51,000 users."},
+  {org:"CRC", role:"Community Manager", size:"12k+", desc:"Managed general community relations and staff hierarchies."},
+  {org:"OSRP", role:"MGMT Member", size:"11k+", desc:"Executive management for high-population OSRP environments."},
+  {org:"CRP", role:"Former Admin", size:"8k+", desc:"Full administrative control and dispute resolution."},
+  {org:"LARP", role:"Former Co-Founder", size:"2k+", desc:"Strategic Co-Founder role focusing on community growth."},
+  {org:"UKRP", role:"Director of Staff", size:"4k+", desc:"Directed recruitment, training, and internal staff discipline."},
+  {org:"SDRP", role:"Former IA", size:"4k+", desc:"Investigated internal staff conduct and integrity reports."},
+  {org:"LARP", role:"Trial Staff", size:"18k+", desc:"Integral part of the trial staff team during peak growth."},
+  {org:"Montana State RP", role:"Admin", size:"177+", desc:"Administrative lead for specialized state roleplay."},
+  {org:"NYRP", role:"Founder", size:"232+", desc:"Founding architect of community infrastructure."},
+  {org:"MRP", role:"Owner", size:"242+", desc:"Full community ownership and operations."},
+  {org:"Washington", role:"Staff MGMT", size:"565", desc:"Managed scheduling and performance for general staff."},
+  {org:"Custom Bot 1", role:"Lead Developer", size:"N/A", desc:"Legacy bot project focused on server automation."},
+  {org:"Custom Bot 2", role:"Lead Developer", size:"N/A", desc:"Technical engineering and Discord.js architecture."},
+  {org:"California State RP", role:"Moderator", size:"3k+", desc:"Moderation and support for 3,000+ members."},
+  {org:"Miami Roleplay", role:"Discord MGMT", size:"230+", desc:"Technical Discord management and bot oversight."},
+  {org:"LCU", role:"Junior Support", size:"621+", desc:"Technical support and ticket resolution."},
+  {org:"SFCRP", role:"Trial Moderator", size:"1k+", desc:"Initial staff training and community moderation."},
+  {org:"CHCRP", role:"Awaiting Training", size:"5k+", desc:"Accepted into staff pipeline for large-scale ops."},
+  {org:"Optimus", role:"Trial Support Manager", size:"23+", desc:"Oversaw trial support team performance."},
+  {org:"HAWX", role:"Senior Soldier", size:"600+", desc:"Leadership within military-style community operations."},
+  {org:"UKBHM", role:"Former Developer", size:"136+", desc:"Bot development and technical server tools."},
+  {org:"MLSRP", role:"Former MGMT", size:"36+", desc:"Early stage management and development."},
+  {org:"CD", role:"Former Support", size:"19+", desc:"Community support and initial helpdesk."},
+  {org:"FSRP", role:"Senior Moderator", size:"369+", desc:"Trained new moderators and handled appeals."},
+  {org:"LARP", role:"Former AIT", size:"52+", desc:"Advanced Individual Training within LARP system."},
+  {org:"ERM", role:"Former Support", size:"1k+", desc:"General community support and ticketing."},
+  {org:"NCRP", role:"Former DD", size:"567+", desc:"Deputy Director management of department."},
+  {org:"UKRP", role:"Former IA", size:"89+", desc:"Internal affairs and conduct investigations."},
+  {org:"NRP", role:"Former DD", size:"128+", desc:"Deputy Director departmental leadership."},
+  {org:"Cloud", role:"Former Developer", size:"50+", desc:"Bot development and Discord engineering."},
+  {org:"Design Lab", role:"MGMT / Dev", size:"8+", desc:"Management and technical bot dev."},
+  {org:"NYRP", role:"Former Director", size:"406+", desc:"Director of specialized community department."},
+  {org:"GSRP", role:"Former Admin", size:"3k", desc:"Admin oversight of community operations."},
+  {org:"CSRP", role:"Former IA", size:"400+", desc:"Internal affairs and conduct auditing."},
+  {org:"CSRP", role:"Former MGMT", size:"278", desc:"Staff management and server ops."},
+  {org:"CORP", role:"Former IAD", size:"2k+", desc:"Internal Affairs representative for large guild."},
+  {org:"NYRP", role:"Former DD", size:"323+", desc:"Deputy Director of server operations."},
+  {org:"OCRP", role:"Former IAD", size:"203", desc:"Internal affairs investigation and audit."},
+  {org:"GCRP", role:"Former HOS", size:"1k+", desc:"Head of Staff for 1,000+ member server."},
+  {org:"Rythem", role:"Former Support", size:"68+", desc:"Initial member support and assistance."},
+  {org:"OSRP", role:"Discord & In-Game Staff", size:"464+", desc:"Dual-role moderation across platforms."},
+  {org:"HTRP", role:"Co-Founder", size:"512", desc:"Foundational scaling and team recruitment."},
+  {org:"SRP/CRP", role:"Founder", size:"160+", desc:"Original server structure and founding team."},
+  {org:"CCRP", role:"Former DD", size:"185+", desc:"Deputy Director departmental management."},
+  {org:"CORP", role:"Former MD", size:"2k+", desc:"Marshal Director leadership of department."},
+  {org:"LARP", role:"Head of Directors", size:"507+", desc:"Led all directors for unified operations."},
+  {org:"Mainstream", role:"CEO / COO", size:"130+", desc:"Chief executive oversight of all community ops."},
+  {org:"Sydney RP", role:"Former IA", size:"1k+", desc:"Internal affairs and integrity investigations."},
+  {org:"LARP", role:"S & IA", size:"2k+", desc:"Supervisor and IA dual-role lead."},
+  {org:"LARP", role:"Former IA", size:"1k", desc:"Internal affairs conduct and reporting."},
+  {org:"CRC", role:"Trial Staff", size:"12k+", desc:"Trial period for large community staff role."},
+  {org:"LARP", role:"Former Co-Founder", size:"997+", desc:"Strategic growth and recruitment lead."},
+  {org:"PCRP", role:"Deputy Director", size:"1k+", desc:"Second-in-command for department leadership."},
+  {org:"LARP", role:"Supervisor", size:"5k+", desc:"Supervised junior staff and conducted reviews."},
+  {org:"FSRP", role:"HOS (MC)", size:"225+", desc:"Head of Staff for specialized Minecraft div."},
+  {org:"SVRP", role:"Sr. Admin", size:"1k+", desc:"Held senior authority over server ops."},
+  {org:"SVRP", role:"Operation Manager", size:"772+", desc:"Managed day-to-day community operations."},
+  {org:"ASRP", role:"Director", size:"508+", desc:"Full departmental leadership and strategy."},
+  {org:"LARP", role:"Former IA", size:"5k+", desc:"Internal affairs lead for 5,000 members."},
+  {org:"FSRP", role:"Co-Owner", size:"1k+", desc:"Shared ownership duties and exec decisions."},
+  {org:"SCRP", role:"Sr. MGMT", size:"1k+", desc:"Senior management of staff and policy."},
+  {org:"SVRP", role:"Management", size:"597+", desc:"Staff management and community support."}
+];
+
+let displayLimit = 9;
+function filter() {
+    const term = document.getElementById('search').value.toLowerCase();
+    const filtered = entries.filter(e => e.org.toLowerCase().includes(term) || e.role.toLowerCase().includes(term) || e.desc.toLowerCase().includes(term));
+    render(filtered);
+}
+function showAll() { displayLimit = entries.length; filter(); }
+
+function render(data = entries) {
+    const grid = document.getElementById('grid');
+    const visible = data.slice(0, displayLimit);
+    grid.innerHTML = visible.map(e => `
+        <div class="card">
+            <div class="card-org">${e.org} <span class="card-size">${e.size}</span></div>
+            <div class="card-role">${e.role}</div>
+            <div class="card-desc">${e.desc}</div>
+        </div>
+    `).join('');
+    document.getElementById('loadBtn').style.display = displayLimit >= data.length ? 'none' : 'inline-block';
+}
+
+// Preloader Logic
+window.addEventListener('load', () => {
+    const preloader = document.getElementById('preloader');
+    const text = document.getElementById('loader-text');
+    setTimeout(() => { text.innerText = "> Loading Nike_History.dll..."; }, 400);
+    setTimeout(() => { text.innerText = "> 67 Guilds Verified."; }, 900);
+    setTimeout(() => { text.innerText = "> System Ready."; }, 1400);
+    setTimeout(() => { preloader.style.opacity = '0'; preloader.style.visibility = 'hidden'; }, 1800);
+});
+
+// Stats Animation
+const stats = document.querySelectorAll('.stat-num');
+const observer = new IntersectionObserver(obs => {
+    obs.forEach(entry => {
+        if(entry.isIntersecting) {
+            const target = +entry.target.getAttribute('data-val');
+            let count = 0;
+            const timer = setInterval(() => {
+                count += Math.ceil(target / 25);
+                if(count >= target) { entry.target.childNodes[0].nodeValue = target; clearInterval(timer); }
+                else entry.target.childNodes[0].nodeValue = count;
+            }, 40);
+        }
+    });
+}, { threshold: 0.5 });
+stats.forEach(s => observer.observe(s));
+
+// Star Background
+const canvas=document.getElementById('stars-canvas');
+const ctx=canvas.getContext('2d');
+let stars=[];
+function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+function makeStars(){
+    stars=[];
+    for(let i=0; i<150; i++) stars.push({x:Math.random()*canvas.width, y:Math.random()*canvas.height, r:Math.random()*1, a:Math.random(), s:Math.random()*0.005});
+}
+function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    stars.forEach(s => {
+        s.a += s.s; if(s.a>1 || s.a<0) s.s*=-1;
+        ctx.fillStyle=`rgba(212,175,55,${Math.abs(s.a)})`;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI*2); ctx.fill();
+    });
+    requestAnimationFrame(draw);
+}
+
+function copyDiscord() {
+    navigator.clipboard.writeText('Kingnike');
+    alert('Discord ID Copied: Kingnike');
+}
+
+resize(); makeStars(); draw(); render();
+window.onresize = resize;
+</script>
 </body>
 </html>
